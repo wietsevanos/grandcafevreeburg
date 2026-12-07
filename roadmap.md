@@ -9,3 +9,8 @@
 - [x] Beide PDF-knoppen en vergrote poster getest op desktop en mobiel; originele PDF visueel gecontroleerd zonder opmaakproblemen (PDF-skill); drie datum/behoudtests geslaagd; kersteditie en extra jazzposter verdwijnen automatisch op 1 januari 2027, reguliere evenementen blijven gelijk.
 - [x] Kerstjazzposter van plek 1 naar plek 2 in het programmaraster gezet; volgorde getest in de live-preview en met de agenda-test.
 - [x] Compacte kerstjazz-aankondiging onder de hero toegevoegd met knop naar de jazz-flyer in de agenda; getest op computer en mobiel, verdwijnt automatisch na 20 december 2026 (gecontroleerd met klok op 21 december).
+
+# Openingstijden rond de jaarwisseling
+- [x] Melding op de homepage met de exacte aangeleverde tekst en de drie datums kort op een rij; past bij de bestaande stijl, goed leesbaar op computer en telefoon.
+- [x] Uitzonderingen bij de openingstijden onder Contact gezet, zodat er geen tegenstrijdige informatie staat.
+- [x] Getest op computer en telefoon en met de klok op 2 januari 2027: melding en contactnotitie zijn dan vanzelf weg; vier datumtests geslaagd.

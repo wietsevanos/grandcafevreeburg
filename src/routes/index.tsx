@@ -33,6 +33,8 @@ import { TheForkWidget } from "@/components/thefork-widget";
 import { AgendaSection } from "@/components/agenda-section";
 import { ChristmasAnnouncement, ChristmasMenuCard } from "@/components/christmas-menu";
 import { JazzChristmasAnnouncement } from "@/components/jazz-christmas-announcement";
+import { HolidayHoursAnnouncement } from "@/components/holiday-hours-announcement";
+import { useHolidayHoursActive } from "@/lib/holiday-hours";
 import cocktailsImg from "@/assets/sfeer-cocktails.webp";
 
 import historicFacade1 from "@/assets/historic-facade-1.webp";
@@ -1118,6 +1120,7 @@ function Contact() {
     ["Dinsdag – Zondag", "12:00 – 00:00"],
   ];
   const kitchenNote = "Keuken tot 22:00";
+  const holidayHoursActive = useHolidayHoursActive();
 
   return (
     <section id="contact" className="py-20 md:py-28 bg-secondary/30 border-t border-border">
@@ -1181,6 +1184,16 @@ function Contact() {
               ))}
             </ul>
             <p className="mt-3 text-xs text-muted-foreground">{kitchenNote}</p>
+            {holidayHoursActive && (
+              <div className="mt-4 rounded-lg border border-bordeaux/20 bg-bordeaux/[0.04] px-3.5 py-3">
+                <p className="mb-1 text-[10px] uppercase tracking-[0.18em] text-bordeaux">
+                  Afwijkende tijden rond de jaarwisseling
+                </p>
+                <p className="text-xs leading-relaxed text-muted-foreground">
+                  27 en 31 december 2026: gesloten · 1 januari 2027: vanaf 16.00 uur
+                </p>
+              </div>
+            )}
           </div>
         </div>
 
@@ -1324,6 +1337,7 @@ function Index() {
       <TheForkWidget />
       <Navbar />
       <Hero />
+      <HolidayHoursAnnouncement />
       <JazzChristmasAnnouncement />
       <Gallery />
       <MenuSection />
