@@ -26,6 +26,7 @@ export type Database = {
           personen: number
           telefoon: string | null
         }
+        ComputedFields: never
         Insert: {
           bericht?: string | null
           created_at?: string
@@ -58,6 +59,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
