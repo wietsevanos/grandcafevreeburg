@@ -14,3 +14,6 @@
 - [x] Melding op de homepage met de exacte aangeleverde tekst en de drie datums kort op een rij; past bij de bestaande stijl, goed leesbaar op computer en telefoon.
 - [x] Uitzonderingen bij de openingstijden onder Contact gezet, zodat er geen tegenstrijdige informatie staat.
 - [x] Getest op computer en telefoon en met de klok op 2 januari 2027: melding en contactnotitie zijn dan vanzelf weg; vier datumtests geslaagd.
+# Kerstjazz-flyer uit het programma gehaald
+- [x] Kerstjazzposter niet meer zichtbaar in de programmaraster; reguliere evenementen blijven ongewijzigd.
+- [x] Knop van het homepage-kaartje wijst nu naar de programmasectie zelf; getest op computer en telefoon zonder overlappende of kapotte layout.

@@ -69,7 +69,7 @@ export function JazzChristmasAnnouncement() {
             </p>
           </div>
           <a
-            href="#jazz-christmas-special"
+            href="#agenda"
             className="inline-flex items-center gap-2 rounded-full bg-bordeaux px-5 py-2.5 text-sm font-medium text-cream whitespace-nowrap hover:opacity-90 transition-opacity shrink-0"
           >
             <Music className="h-4 w-4" />
