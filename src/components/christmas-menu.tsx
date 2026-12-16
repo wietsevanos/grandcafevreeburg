@@ -3,6 +3,8 @@ import { ArrowRight } from "lucide-react";
 import hollyMark from "@/assets/kerst-holly.png";
 
 export const CHRISTMAS_MENU_URL = "/menus/kerstmenu-2026.pdf";
+export const CHRISTMAS_BRUNCH_URL = "/menus/kerstbrunch-2026.pdf";
+export const CHRISTMAS_DINER_URL = "/menus/kerstdiner-2026.pdf";
 // 1 januari 2027 00:00 Europe/Amsterdam (CET, UTC+1) — daarna is alles weer zoals voorheen
 export const CHRISTMAS_END = Date.parse("2027-01-01T00:00:00+01:00");
 
@@ -64,32 +66,62 @@ export function ChristmasAnnouncement() {
   );
 }
 
-/** Extra onderdeel in de menukaart-sectie. */
+const CHRISTMAS_CARDS = [
+  {
+    id: "kerstbrunch",
+    title: "Kerstbrunch",
+    url: CHRISTMAS_BRUNCH_URL,
+    date: "25 & 26 december",
+    price: "€ 49,50 per persoon",
+    cta: "Bekijk de kerstbrunch",
+  },
+  {
+    id: "kerstdiner",
+    title: "Kerstdiner",
+    url: CHRISTMAS_DINER_URL,
+    date: "24, 25 & 26 december",
+    price: "€ 75,00 per persoon",
+    cta: "Bekijk het kerstdiner",
+  },
+];
+
+/** Twee gelijkwaardige kaarten naast elkaar, met één centrale reserveerknop. */
 export function ChristmasMenuCard() {
   const active = useChristmasActive();
   if (!active) return null;
   return (
-    <div className="xmas-highlight max-w-6xl mx-auto mt-5 rounded-2xl border border-gold/30 bg-cream/[0.04] p-6 md:p-8 flex flex-col md:flex-row items-center gap-6 md:justify-between text-center md:text-left relative overflow-hidden">
-      <div className="absolute -top-12 -left-12 h-40 w-40 rounded-full bg-bordeaux/20 blur-3xl pointer-events-none" />
-      <div className="relative">
-        <HollyMark className="h-12 w-12 mb-3 mx-auto md:mx-0" />
-        <h3 className="font-display text-2xl md:text-3xl text-cream mb-1">
-          Kerstmenu <span className="italic text-gold">2026</span>
-        </h3>
-        <p className="text-sm text-cream/60">
-          <span className="block">24, 25 &amp; 26 december · € 75,00 per persoon</span>
-        </p>
+    <div className="max-w-6xl mx-auto mt-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
+        {CHRISTMAS_CARDS.map((card) => (
+          <div
+            key={card.id}
+            className="xmas-highlight relative flex h-full flex-col items-center overflow-hidden rounded-2xl border border-gold/30 bg-cream/[0.04] p-6 text-center md:p-8"
+          >
+            <div className="absolute -top-12 -left-12 h-40 w-40 rounded-full bg-bordeaux/20 blur-3xl pointer-events-none" />
+            <div className="relative flex flex-1 flex-col items-center">
+              <HollyMark className="h-11 w-11 mb-3" />
+              <h3 className="font-display text-2xl md:text-3xl text-cream mb-2">
+                {card.title} <span className="italic text-gold">2026</span>
+              </h3>
+              <p className="text-sm text-cream/65">{card.date}</p>
+              <p className="text-sm text-gold mb-6">{card.price}</p>
+              <a
+                href={card.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-ghost mt-auto w-full border-gold/40 text-cream hover:bg-cream hover:text-foreground hover:border-cream"
+              >
+                {card.cta} <ArrowRight className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
+        ))}
       </div>
-      <div className="relative flex flex-col sm:flex-row gap-3">
-        <a
-          href={CHRISTMAS_MENU_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-ghost border-gold/40 text-cream hover:bg-cream hover:text-foreground hover:border-cream"
-        >
-          Bekijk het kerstmenu <ArrowRight className="h-4 w-4" />
-        </a>
-        <button type="button" className="btn-primary reserve-cta">Reserveer voor kerst</button>
+
+      <div className="mt-6 text-center">
+        <button type="button" className="btn-primary reserve-cta">
+          Reserveer voor kerst
+        </button>
       </div>
     </div>
   );
