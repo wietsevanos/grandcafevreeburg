@@ -22,3 +22,4 @@
 - [x] Brede kerstmenublok vervangen door twee gelijkwaardige kaarten (Kerstbrunch 2026 / Kerstdiner 2026) met eigen PDF, in de bestaande kerststijl; op mobiel onder elkaar.
 - [x] Eén centrale rode knop "Reserveer voor kerst" onder beide kaarten; reserveringsvenster opent zoals voorheen.
 - [x] Getest op computer en telefoon: kaarten gelijk en naast elkaar, PDF's bereikbaar, geen zijwaarts scrollen, geen fouten.
+- [x] Dubbele rode knop in het menu opgelost: tijdens de kerstperiode alleen "Reserveer voor kerst", na 1 januari 2027 weer alleen "Reserveer een tafel"; beide toestanden getest.

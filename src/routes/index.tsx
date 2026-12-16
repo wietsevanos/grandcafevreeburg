@@ -31,7 +31,7 @@ import { useReveal } from "@/hooks/use-reveal";
 import { ChristmasTheme, ChristmasGreeting } from "@/components/christmas-theme";
 import { TheForkWidget } from "@/components/thefork-widget";
 import { AgendaSection } from "@/components/agenda-section";
-import { ChristmasAnnouncement, ChristmasMenuCard } from "@/components/christmas-menu";
+import { ChristmasAnnouncement, ChristmasMenuCard, useChristmasActive } from "@/components/christmas-menu";
 import { JazzChristmasAnnouncement } from "@/components/jazz-christmas-announcement";
 import { HolidayHoursAnnouncement } from "@/components/holiday-hours-announcement";
 import { useHolidayHoursActive } from "@/lib/holiday-hours";
@@ -485,6 +485,7 @@ const MENU_CARDS: MenuCard[] = [
 function MenuSection() {
   const [openId, setOpenId] = useState<string | null>(null);
   const active = MENU_CARDS.find((m) => m.id === openId) ?? null;
+  const christmasActive = useChristmasActive();
 
   useEffect(() => {
     if (!openId) return;
@@ -548,12 +549,13 @@ function MenuSection() {
 
         <ChristmasMenuCard />
 
-
-        <div className="text-center mt-16 reveal">
-          <button type="button" className="btn-primary reserve-cta">
-            Reserveer een tafel
-          </button>
-        </div>
+        {!christmasActive && (
+          <div className="text-center mt-16 reveal">
+            <button type="button" className="btn-primary reserve-cta">
+              Reserveer een tafel
+            </button>
+          </div>
+        )}
       </div>
 
       {active && (
