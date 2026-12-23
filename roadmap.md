@@ -23,3 +23,7 @@
 - [x] Eén centrale rode knop "Reserveer voor kerst" onder beide kaarten; reserveringsvenster opent zoals voorheen.
 - [x] Getest op computer en telefoon: kaarten gelijk en naast elkaar, PDF's bereikbaar, geen zijwaarts scrollen, geen fouten.
 - [x] Dubbele rode knop in het menu opgelost: tijdens de kerstperiode alleen "Reserveer voor kerst", na 1 januari 2027 weer alleen "Reserveer een tafel"; beide toestanden getest.
+
+# Toelichting op de kerstdinerkaart
+- [x] Tekst over het vaste kerstmenu en het vegetarische menu toegevoegd op de Kerstdiner 2026-kaart, tussen prijs en knop, lichtgoud en gecentreerd; kerstbrunch, PDF's en overige functionaliteiten ongewijzigd.
+- [x] Getest op computer en telefoon: tekst alleen op de dinerkaart, gecentreerd, prijs erboven en knop eronder, geen zijwaarts scrollen en geen fouten.

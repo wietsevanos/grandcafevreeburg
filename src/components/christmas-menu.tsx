@@ -66,7 +66,17 @@ export function ChristmasAnnouncement() {
   );
 }
 
-const CHRISTMAS_CARDS = [
+type ChristmasCard = {
+  id: string;
+  title: string;
+  url: string;
+  date: string;
+  price: string;
+  cta: string;
+  note?: string;
+};
+
+const CHRISTMAS_CARDS: ChristmasCard[] = [
   {
     id: "kerstbrunch",
     title: "Kerstbrunch",
@@ -82,6 +92,7 @@ const CHRISTMAS_CARDS = [
     date: "24, 25 & 26 december",
     price: "€ 75,00 per persoon",
     cta: "Bekijk het kerstdiner",
+    note: "Wij serveren een vast kerstmenu. Voor onze vegetarische gasten hebben wij een volledig vegetarisch menu samengesteld. U hoeft dus niet per gang een keuze te maken.",
   },
 ];
 
@@ -104,7 +115,12 @@ export function ChristmasMenuCard() {
                 {card.title} <span className="italic text-gold">2026</span>
               </h3>
               <p className="text-sm text-cream/65">{card.date}</p>
-              <p className="text-sm text-gold mb-6">{card.price}</p>
+              <p className={`text-sm text-gold ${card.note ? "mb-3" : "mb-6"}`}>{card.price}</p>
+              {card.note && (
+                <p className="mb-6 max-w-sm text-center text-xs leading-relaxed text-gold/80 md:text-[13px]">
+                  {card.note}
+                </p>
+              )}
               <a
                 href={card.url}
                 target="_blank"
