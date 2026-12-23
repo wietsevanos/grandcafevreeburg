@@ -27,3 +27,7 @@
 # Toelichting op de kerstdinerkaart
 - [x] Tekst over het vaste kerstmenu en het vegetarische menu toegevoegd op de Kerstdiner 2026-kaart, tussen prijs en knop, lichtgoud en gecentreerd; kerstbrunch, PDF's en overige functionaliteiten ongewijzigd.
 - [x] Getest op computer en telefoon: tekst alleen op de dinerkaart, gecentreerd, prijs erboven en knop eronder, geen zijwaarts scrollen en geen fouten.
+
+# Lunchsluiting 24 december
+- [x] Smalle kerstmelding met de exacte tekst direct onder de header geplaatst; op computer en telefoon getest zonder overlap of zijwaarts scrollen.
+- [x] Melding verdwijnt automatisch op 25 december 2026 om 00:00 Nederlandse tijd; zes datumtests geslaagd en in de preview gecontroleerd dat geen lege ruimte overblijft.

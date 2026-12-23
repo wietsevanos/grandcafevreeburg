@@ -1,6 +1,6 @@
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
-import { isHolidayHoursActive } from "./holiday-hours";
+import { isChristmasLunchClosureActive, isHolidayHoursActive } from "./holiday-hours";
 
 describe("Aangepaste openingstijden rond de jaarwisseling", () => {
   test("de melding staat tijdens de feestdagen, op 7 december 2026", () => {
@@ -19,5 +19,17 @@ describe("Aangepaste openingstijden rond de jaarwisseling", () => {
 
   test("de melding staat nog niet vóór de feestdagen", () => {
     assert.equal(isHolidayHoursActive(Date.parse("2026-11-30T23:00:00+01:00")), false);
+  });
+});
+
+describe("Lunchsluiting op 24 december", () => {
+  test("de melding is direct zichtbaar en blijft op 24 december staan", () => {
+    assert.equal(isChristmasLunchClosureActive(Date.parse("2026-12-23T13:56:00+01:00")), true);
+    assert.equal(isChristmasLunchClosureActive(Date.parse("2026-12-24T23:59:59+01:00")), true);
+  });
+
+  test("de melding verdwijnt op 25 december om 00:00 Nederlandse tijd", () => {
+    assert.equal(isChristmasLunchClosureActive(Date.parse("2026-12-25T00:00:00+01:00")), false);
+    assert.equal(isChristmasLunchClosureActive(Date.parse("2026-12-25T12:00:00+01:00")), false);
   });
 });

@@ -33,7 +33,7 @@ import { TheForkWidget } from "@/components/thefork-widget";
 import { AgendaSection } from "@/components/agenda-section";
 import { ChristmasAnnouncement, ChristmasMenuCard, useChristmasActive } from "@/components/christmas-menu";
 import { JazzChristmasAnnouncement } from "@/components/jazz-christmas-announcement";
-import { HolidayHoursAnnouncement } from "@/components/holiday-hours-announcement";
+import { ChristmasLunchClosureAnnouncement, HolidayHoursAnnouncement } from "@/components/holiday-hours-announcement";
 import { useHolidayHoursActive } from "@/lib/holiday-hours";
 import cocktailsImg from "@/assets/sfeer-cocktails.webp";
 
@@ -1338,6 +1338,7 @@ function Index() {
     <main className="bg-background text-foreground">
       <TheForkWidget />
       <Navbar />
+      <ChristmasLunchClosureAnnouncement />
       <Hero />
       <HolidayHoursAnnouncement />
       <JazzChristmasAnnouncement />

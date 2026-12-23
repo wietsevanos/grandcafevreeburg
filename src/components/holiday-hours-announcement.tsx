@@ -1,5 +1,6 @@
 import { Clock } from "lucide-react";
-import { useHolidayHoursActive } from "@/lib/holiday-hours";
+import hollyMark from "@/assets/kerst-holly.png";
+import { useChristmasLunchClosureActive, useHolidayHoursActive } from "@/lib/holiday-hours";
 
 // Dezelfde uitzonderingen als de melding hieronder, kort op een rij.
 const exceptions = [
@@ -54,6 +55,27 @@ export function HolidayHoursAnnouncement() {
             ))}
           </ul>
         </div>
+      </div>
+    </section>
+  );
+}
+
+/** Smalle melding direct onder de header, alleen zichtbaar tot 25 december 2026. */
+export function ChristmasLunchClosureAnnouncement() {
+  const active = useChristmasLunchClosureActive();
+  if (!active) return null;
+
+  return (
+    <section
+      aria-label="Gesloten voor de lunch op 24 december"
+      className="xmas-highlight relative border-b border-gold/40 bg-foreground pt-20 text-cream md:pt-[5.5rem]"
+    >
+      <div className="container-x relative z-10 flex items-center justify-center gap-2.5 py-3 text-center">
+        <img src={hollyMark} alt="" aria-hidden="true" className="h-6 w-6 shrink-0 object-contain" />
+        <p className="text-xs leading-relaxed sm:text-sm">
+          <strong className="font-semibold text-champagne">Donderdag 24 december</strong> zijn wij vanwege de
+          kerstvoorbereidingen gesloten voor de lunch.
+        </p>
       </div>
     </section>
   );
